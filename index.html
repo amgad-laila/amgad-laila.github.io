@@ -754,7 +754,7 @@ footer{border-top:0}
   };
   const useSong = () => {
     if (!songUrl || song.src === songUrl) return;
-    song.loop = true;
+    song.loop = false;
     song.src = songUrl;
     song.load();
   };
@@ -762,6 +762,13 @@ footer{border-top:0}
     songUrl = URL.createObjectURL(b.type ? b : new Blob([b], { type: "audio/mpeg" }));
     if (wantPlay) { useSong(); tryPlay(); }
   }).catch(() => {});
+  // 4 seconds of the du'a; the song comes in under its last 2 seconds; on repeat only the song plays again
+  const SONG_LOOP_AT = 4;
+  song.addEventListener("ended", () => {
+    if (song.src !== songUrl || !wantPlay) return;
+    try { song.currentTime = SONG_LOOP_AT; } catch (e) {}
+    tryPlay();
+  });
   const play = () => {
     wantPlay = true;
     mbtn.classList.add("on");
