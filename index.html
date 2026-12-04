@@ -372,6 +372,9 @@ footer{border-top:0}
 @keyframes chevDown{0%{opacity:.3;transform:translateY(-4px)}45%{opacity:1}100%{opacity:.3;transform:translateY(8px)}}
 @media(max-width:600px){.cue .pill,.nextcue .pill{font-size:18px;padding:9px 22px}}
 @media(prefers-reduced-motion:reduce){.chev svg{opacity:1}}
+
+.charrow{display:flex;justify-content:center;background:none;border:0;padding:6px 18px;min-height:44px;cursor:pointer;margin-top:-6px}
+.charrow:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:8px}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -814,6 +817,18 @@ footer{border-top:0}
     }
     h += '<path d="M0 0H44A44 44 0 0 1 0 44Z" fill="var(--gold)" fill-opacity=".18" stroke="var(--gold)" stroke-width=".8"/>';
     f.innerHTML = h + "</svg>";
+  });
+
+  // small arrow under each story photo pointing to the next one
+  const chs = [...document.querySelectorAll("#story .ch")];
+  chs.forEach((ch, i) => {
+    if (i === chs.length - 1) return;
+    const a = document.createElement("button");
+    a.type = "button"; a.className = "charrow";
+    a.setAttribute("aria-label", "Next photo");
+    a.innerHTML = '<span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 6l6 6 6-6"/></svg><svg viewBox="0 0 24 24"><path d="M6 6l6 6 6-6"/></svg></span>';
+    a.addEventListener("click", () => chs[i + 1].scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" }));
+    ch.appendChild(a);
   });
 
   // a "keep scrolling" cue at the end of each section
