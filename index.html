@@ -817,7 +817,7 @@ footer{border-top:0}
   // wishes: sent to a Google Form, read back from its responses sheet
   {
     const FORM = "https://docs.google.com/forms/d/e/1FAIpQLSdjfwRjEZtAi711D6vJM6SNhCVIsZEccP_sSr79Ua_rQFAEXg/formResponse";
-    const SHEET = "https://docs.google.com/spreadsheets/d/1qPEqIR0ZG4Xg2cclwGXYAkTmbK2ZoUqF3_5TrH70WJM/gviz/tq?tqx=out:json&tq=" + encodeURIComponent("select B, C order by A desc");
+    const SHEET = "https://docs.google.com/spreadsheets/d/1qPEqIR0ZG4Xg2cclwGXYAkTmbK2ZoUqF3_5TrH70WJM/gviz/tq?tqx=out:json&headers=1&tq=" + encodeURIComponent("select B, C order by A desc");
     const list = $("wlist"), form = $("wform"), note = $("wnote"), send = $("wsend");
     const card = (name, msg) => {
       const c = document.createElement("div"); c.className = "wcard";
@@ -828,7 +828,7 @@ footer{border-top:0}
     let pending = [];
     const load = () => fetch(SHEET + "&_=" + Date.now()).then(r => r.text()).then(t => {
       const j = JSON.parse(t.slice(t.indexOf("{"), t.lastIndexOf("}") + 1));
-      const rows = (j.table.rows || []).map(r => [String((r.c[0] && r.c[0].v) || "").trim(), String((r.c[1] && r.c[1].v) || "").trim()]).filter(r => r[1]);
+      const rows = (j.table.rows || []).map(r => [String((r.c[0] && r.c[0].v) || "").trim(), String((r.c[1] && r.c[1].v) || "").trim()]).filter(r => r[1] && !(r[0] === "Name" && r[1] === "Message"));
       pending = pending.filter(p => !rows.some(r => r[0] === p[0] && r[1] === p[1]));
       list.textContent = "";
       pending.concat(rows).forEach(r => list.appendChild(card(r[0], r[1])));
