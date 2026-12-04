@@ -358,6 +358,20 @@ footer{border-top:0}
 .wcard .by{display:block;margin-top:10px;font:400 22px "Aref Ruqaa",serif;color:var(--gold)}
 .wempty{grid-column:1/-1;text-align:center;color:var(--soft);font:italic 400 18px Amiri,serif}
 @keyframes wIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* scroll cues: a clear gold pill that breathes, with chevrons sliding down */
+.cue,.nextcue{gap:10px}
+.cue .pill,.nextcue .pill{display:inline-block;font:700 19px/1.4 Amiri,serif;letter-spacing:0;color:var(--ink);background:var(--card);border:1.5px solid var(--gold);border-radius:40px;padding:10px 26px;box-shadow:0 0 0 0 rgba(200,155,88,.45),0 14px 30px -18px rgba(61,31,43,.55);animation:cuePulse 2.4s ease-out infinite}
+.nextcue{margin-top:60px}
+.chev{display:flex;flex-direction:column;align-items:center;height:34px}
+.chev svg{width:26px;height:26px;stroke:var(--gold);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;margin-top:-14px;animation:chevDown 1.6s ease-in-out infinite;opacity:.6}
+.chev svg:first-child{margin-top:0}
+.chev svg:last-child{animation-delay:.25s}
+.cue:hover .pill,.nextcue:hover .pill{background:var(--gold);color:#fff}
+@keyframes cuePulse{0%{box-shadow:0 0 0 0 rgba(200,155,88,.5),0 14px 30px -18px rgba(61,31,43,.55);transform:translateY(0)}50%{transform:translateY(-3px)}70%{box-shadow:0 0 0 14px rgba(200,155,88,0),0 14px 30px -18px rgba(61,31,43,.55)}100%{box-shadow:0 0 0 0 rgba(200,155,88,0),0 14px 30px -18px rgba(61,31,43,.55);transform:translateY(0)}}
+@keyframes chevDown{0%{opacity:.3;transform:translateY(-4px)}45%{opacity:1}100%{opacity:.3;transform:translateY(8px)}}
+@media(max-width:600px){.cue .pill,.nextcue .pill{font-size:18px;padding:9px 22px}}
+@media(prefers-reduced-motion:reduce){.chev svg{opacity:1}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -506,7 +520,7 @@ footer{border-top:0}
     <h1 class="names script gold seq" style="--i:5">Amgad <span class="amp">&amp;</span> Laila</h1>
     <div class="dateline seq" style="--i:6"><i></i><span class="ar dday">الجمعة</span><b>08 · 01 · 2027</b><span class="ar dtime">٦ مساءً</span><i></i><span class="ar dboth" dir="rtl">الجمعة <em>·</em> ٦ مساءً</span></div>
     <p class="place seq" style="--i:7"><span class="ar">قاعة رويال بلازا – نادي المصانع الحربية</span></p>
-    <a class="cue seq" style="--i:8" href="#ayah" id="cue"><span class="ar" style="font:400 18px Amiri,serif;letter-spacing:0">كمّل للآخر</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></a>
+    <a class="cue seq" style="--i:8" href="#ayah" id="cue"><span class="pill ar">انزل لتحت… لسه في كتير ♡</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 6l6 6 6-6"/></svg><svg viewBox="0 0 24 24"><path d="M6 6l6 6 6-6"/></svg></span></a>
   </div>
 </header>
 
@@ -808,7 +822,7 @@ footer{border-top:0}
     if (i === 0 || i === secs.length - 1 || !sec) return;
     const b = document.createElement("button");
     b.type = "button"; b.className = "nextcue";
-    b.innerHTML = '<span>كمّل</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+    b.innerHTML = '<span class="pill">كمّل لتحت</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 6l6 6 6-6"/></svg><svg viewBox="0 0 24 24"><path d="M6 6l6 6 6-6"/></svg></span>';
     b.setAttribute("aria-label", "Go to the next section");
     b.addEventListener("click", () => secs[i + 1].scrollIntoView({ behavior: calm ? "auto" : "smooth" }));
     sec.appendChild(b);
