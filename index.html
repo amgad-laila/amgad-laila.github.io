@@ -769,7 +769,7 @@ footer{border-top:0}
       if (pr && pr.then) pr.then(() => { wantPlay = true; }, () => {});
     } catch (e) {}
   }).catch(() => {});
-  // 6 seconds of the du'a, then the song (its quiet intro skipped) right behind it; on repeat only the song plays again
+  // 6 seconds of the du'a, then the song from its 14th second right behind it; on repeat only the song plays again
   const SONG_LOOP_AT = 5;
   song.addEventListener("ended", () => {
     if (song.src !== songUrl || !wantPlay) return;
